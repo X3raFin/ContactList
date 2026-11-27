@@ -1,0 +1,45 @@
+# Główny plik Docker Compose, który definiuje usługi aplikacji.
+# Po sklonowaniu repozytorium wystarczy utworzyć plik .env na podstawie .env.example
+# i uruchomić całą aplikację jedną komendą.
+
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      # Po znaku $ podajemy nazwę zmiennej środowiskowej, czyli to co posiadamy w pliku .env.
+      # Po : znajduje się ostrzeżenie, mówiące o wypełnieniu pliku .env.
+      POSTGRES_USER: ${POSTGRES_USER:?Ustaw POSTGRES_USER w pliku .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Ustaw POSTGRES_PASSWORD w pliku .env}
+      POSTGRES_DB: ${POSTGRES_DB:?Ustaw POSTGRES_DB w pliku .env}
+    ports:
+      - "5432:5432"
+    # Baza tworzy się w pamięci RAM kontenera, dane testowe nie utworzą się w plikach.
+    # Jest to celowe działanie w tym lokalnym projekcie, należy zwrócić uwagę, że w 
+    # przypadku wprowadzenia zmian w bazie i zresetowaniu kontenera dane zostaną
+    # utracone.
+    tmpfs:
+      - /var/lib/postgresql
+    # pg_isready sprawdza, czy baza przyjmuje już połączenia.
+    # Podwójne $$ sprawia, że zmienną podstawia kontener, a nie Docker Compose.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./ContactListBackend/ContactListBackend
+    restart: unless-stopped
+    # API uruchamia się dopiero wtedy, gdy baza jest gotowa.
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Tryb Development udostępnia dokumentację OpenAPI.
+      ASPNETCORE_ENVIRONMENT: Development
+      # Podwójne __ zastępuje : z konfiguracji .NET i nadpisuje appsettings.json.
+      # Host=db, bo między kontenerami baza jest widoczna pod nazwą usługi, a nie localhost.
+      ConnectionStrings__Default: "Host=db;Port=5432;Database=${POSTGRES_DB:?Ustaw POSTGRES_DB w pliku .env};Username=${POSTGRES_USER:?Ustaw POSTGRES_USER w pliku .env};Password=${POSTGRES_PASSWORD:?Ustaw POSTGRES_PASSWORD w pliku .env}"
+    ports:
+      - "8080:8080"
