@@ -1,6 +1,0 @@
-@ContactListBackend_HostAddress = http://localhost:5056
-
-GET {{ContactListBackend_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

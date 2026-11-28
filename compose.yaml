@@ -41,5 +41,6 @@ services:
       # Podwójne __ zastępuje : z konfiguracji .NET i nadpisuje appsettings.json.
       # Host=db, bo między kontenerami baza jest widoczna pod nazwą usługi, a nie localhost.
       ConnectionStrings__Default: "Host=db;Port=5432;Database=${POSTGRES_DB:?Ustaw POSTGRES_DB w pliku .env};Username=${POSTGRES_USER:?Ustaw POSTGRES_USER w pliku .env};Password=${POSTGRES_PASSWORD:?Ustaw POSTGRES_PASSWORD w pliku .env}"
+      Jwt__Key: ${JWT_KEY:?Ustaw JWT_KEY w pliku .env}
     ports:
       - "8080:8080"

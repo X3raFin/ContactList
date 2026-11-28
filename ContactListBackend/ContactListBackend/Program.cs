@@ -1,7 +1,12 @@
+using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using ContactListBackend.Configuration;
 using ContactListBackend.Data;
 using ContactListBackend.Entities;
+using ContactListBackend.Exceptions;
 using ContactListBackend.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -25,7 +30,40 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IBusinessSubCategoryService, BusinessSubCategoryService>();
 builder.Services.AddScoped<IContactService, ContactService>();
+
 builder.Services.AddScoped<IPasswordHasher<Contact>, PasswordHasher<Contact>>();
+
+builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<ITokenService, TokenService>();
+
+// Każemy frameworkowi wypełnić JwtOptions wartościami spod "Jwt" ze wszystkich źródeł konfiguracji
+// (jak @ConfigurationProperties); bez tej rejestracji klasa byłaby pusta. Walidacja przy starcie.
+builder.Services.AddOptions<JwtOptions>()
+    .Bind(builder.Configuration.GetSection(JwtOptions.SectionName))
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+
+var jwtOptions = builder.Configuration.GetSection(JwtOptions.SectionName).Get<JwtOptions>() ?? new JwtOptions();
+
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.MapInboundClaims = false;
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidIssuer = jwtOptions.Issuer,
+            ValidateAudience = true,
+            ValidAudience = jwtOptions.Audience,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtOptions.Key))
+        };
+    });
+
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
 var app = builder.Build();
 
@@ -33,6 +71,10 @@ using (var scope = app.Services.CreateScope())
 {
     scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.Migrate();
 }
+
+// Middleware łapiący wyjątki z całej dalszej części potoku i przekazujący je do GlobalExceptionHandler.
+// Musi być na początku, żeby obejmował wszystko, co jest za nim.
+app.UseExceptionHandler();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
@@ -43,6 +85,9 @@ if (app.Environment.IsDevelopment())
 // Aplikacja w kontenerach działa po HTTP do uruchomienia lokalnego
 // na środowisku produkcyjnym to byłoby niedopuszczalne.
 
+// Middleware to łańcuch kroków przed kontrolerem (jak SecurityFilterChain). Najpierw UseAuthentication
+// odczytuje token i ustala użytkownika, potem UseAuthorization sprawdza [Authorize].
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
