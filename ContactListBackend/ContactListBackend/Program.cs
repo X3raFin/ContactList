@@ -57,13 +57,36 @@ builder.Services
             ValidateAudience = true,
             ValidAudience = jwtOptions.Audience,
             ValidateLifetime = true,
+            // Tolerancja różnicy zegarów przy sprawdzaniu exp (domyślnie 5 minut).
+            ClockSkew = TimeSpan.FromSeconds(30),
             ValidateIssuerSigningKey = true,
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtOptions.Key))
         };
+        // Token czytamy z ciasteczka HttpOnly; bez ciasteczka zostaje domyślny nagłówek Authorization.
+        options.Events = new JwtBearerEvents
+        {
+            OnMessageReceived = context =>
+            {
+                if (context.Request.Cookies.TryGetValue(AuthCookieService.CookieName, out var token))
+                    context.Token = token;
+                return Task.CompletedTask;
+            }
+        };
     });
+
+builder.Services.AddScoped<IAuthCookieService, AuthCookieService>();
 
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+
+var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
+
+builder.Services.AddCors(options =>
+    options.AddDefaultPolicy(policy => policy
+        .WithOrigins(allowedOrigins)
+        .AllowAnyHeader()
+        .AllowAnyMethod()
+        .AllowCredentials()));
 
 var app = builder.Build();
 
@@ -75,6 +98,9 @@ using (var scope = app.Services.CreateScope())
 // Middleware łapiący wyjątki z całej dalszej części potoku i przekazujący je do GlobalExceptionHandler.
 // Musi być na początku, żeby obejmował wszystko, co jest za nim.
 app.UseExceptionHandler();
+// Puste odpowiedzi błędów (np. 401 z [Authorize]) dostają body ProblemDetails, jak reszta błędów.
+app.UseStatusCodePages();
+app.UseCors();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

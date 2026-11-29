@@ -44,3 +44,11 @@ services:
       Jwt__Key: ${JWT_KEY:?Ustaw JWT_KEY w pliku .env}
     ports:
       - "8080:8080"
+
+  frontend:
+    build: ./ContactListFrontend
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "5173:80"

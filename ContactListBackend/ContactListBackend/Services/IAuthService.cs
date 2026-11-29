@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using ContactListBackend.Dtos;
 
 namespace ContactListBackend.Services
@@ -6,6 +7,7 @@ namespace ContactListBackend.Services
     // Dane zalogowanego użytkownika są w HttpContext.User, wypełnianym claimami z tokenu.
     public interface IAuthService
     {
-        Task<LoginResponseDto> LoginAsync(LoginRequestDto dto);
+        Task<LoginResult> LoginAsync(LoginRequestDto dto);
+        AuthUserDto GetCurrentUser(ClaimsPrincipal user);
     }
 }

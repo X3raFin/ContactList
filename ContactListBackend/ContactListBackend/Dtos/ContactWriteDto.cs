@@ -9,7 +9,7 @@ namespace ContactListBackend.Dtos
         // Hasło: 8-128 znaków, mała i wielka litera, cyfra oraz znak specjalny.
         protected const string PasswordPattern = @"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z\d]).{8,128}$";
         protected const string PasswordMessage =
-            "Hasło musi mieć 8-20 znaków, małą i wielką literę, cyfrę oraz znak specjalny.";
+            "Hasło musi mieć 8-128 znaków, małą i wielką literę, cyfrę oraz znak specjalny.";
 
         [Required]
         [MaxLength(20)]
