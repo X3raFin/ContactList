@@ -3,7 +3,53 @@
 Aplikacja webowa do zarządzania listą kontaktów: REST API w ASP.NET Core (C#), baza PostgreSQL i SPA w React.
 Lista i szczegóły kontaktów są publiczne, a dodawanie, edycja i usuwanie wymagają zalogowania.
 
-## 1. Specyfikacja techniczna
+## 1. Uruchomienie
+
+Wymagany jest tylko **Docker Desktop** (uruchomiony przed wykonaniem komend) – kompilacja backendu i frontendu
+odbywa się w kontenerach.
+
+1. Sklonuj repozytorium i przejdź do jego folderu.
+2. W głównym folderze repozytorium utwórz plik `.env` o zawartości:
+
+   ```env
+   POSTGRES_USER=postgres
+   POSTGRES_PASSWORD=LocalPassword123
+   POSTGRES_DB=ContactListDb
+   JWT_KEY=ulowkvmcBwPc7qNQojUIjWTBXPp+GmmtTUEQWloCEX2FaBqzBmOILL3hkm5+bCCFtrhrKZaNAj8PzwGL0+sibg==
+   ```
+
+3. Zbuduj i uruchom aplikację:
+
+   ```powershell
+   docker compose up --build
+   ```
+
+4. Otwórz **http://localhost:5173**.
+
+Przy pierwszym starcie API samo tworzy tabele (migracje) i wypełnia je danymi startowymi. Baza działa w pamięci kontenera,
+więc po jego zatrzymaniu dane wracają do stanu początkowego.
+
+**Konta testowe:** każdy z 23 kontaktów startowych jest kontem z hasłem `Test123!Haslo`,
+np. `anna.kowalska@example.com` lub `piotr.nowak@example.com`.
+
+| Usługa | Adres |
+| --- | --- |
+| Aplikacja (SPA) | http://localhost:5173 |
+| REST API | http://localhost:8080/api |
+| Dokumentacja OpenAPI | http://localhost:8080/openapi/v1.json |
+| PostgreSQL | localhost:5432 |
+
+Kompilacja bez Dockera (wymaga .NET SDK 10 i Node.js 22):
+
+```powershell
+dotnet build ContactListBackend/ContactListBackend.slnx
+```
+
+```powershell
+cd ContactListFrontend; npm install; npm run build
+```
+
+## 2. Specyfikacja techniczna
 
 ### Architektura
 
@@ -26,6 +72,9 @@ tylko zalogowanych użytkowników. Kontakt jest jednocześnie kontem użytkownik
 - walidacja danych w DTO i regułach biznesowych serwisu,
 - błędy 500 bez szczegółów technicznych dla klienta (szczegóły tylko w logach),
 - CORS ograniczony do adresu frontendu, sekrety (hasło bazy, klucz JWT) w pliku `.env`, który nie trafia do repozytorium.
+
+**Znane ograniczenie:** token JWT jest bezstanowy, więc po usunięciu konta pozostaje ważny do wygaśnięcia
+(maks. 60 minut). Rozwiązaniem byłoby sprawdzanie w `OnTokenValidated`, czy użytkownik nadal istnieje w bazie.
 
 ### Backend – `ContactListBackend/ContactListBackend`
 
@@ -128,7 +177,7 @@ SPA bez routera: jedna strona z listą kontaktów, a szczegóły, formularze i p
 | `constants/categories.ts` | Id kategorii „służbowy” i „inny” oraz polskie nazwy kategorii i podkategorii. |
 | `utils/format.ts` | Formatowanie dat i inicjałów. |
 
-## 2. Wykorzystane biblioteki
+## 3. Wykorzystane biblioteki
 
 Wszystkie biblioteki są darmowe.
 
@@ -161,49 +210,3 @@ Wszystkie biblioteki są darmowe.
 | PostgreSQL 18 | Baza danych. |
 | Docker, Docker Compose | Uruchomienie bazy, API i frontendu jedną komendą. |
 | nginx 1.29 | Serwowanie zbudowanego frontendu w kontenerze. |
-
-## 3. Uruchomienie
-
-Wymagany jest tylko **Docker Desktop** (uruchomiony przed wykonaniem komend) – kompilacja backendu i frontendu
-odbywa się w kontenerach.
-
-1. Sklonuj repozytorium i przejdź do jego folderu.
-2. W głównym folderze repozytorium utwórz plik `.env` o zawartości:
-
-   ```env
-   POSTGRES_USER=postgres
-   POSTGRES_PASSWORD=LocalPassword123
-   POSTGRES_DB=ContactListDb
-   JWT_KEY=ulowkvmcBwPc7qNQojUIjWTBXPp+GmmtTUEQWloCEX2FaBqzBmOILL3hkm5+bCCFtrhrKZaNAj8PzwGL0+sibg==
-   ```
-
-3. Zbuduj i uruchom aplikację:
-
-   ```powershell
-   docker compose up --build
-   ```
-
-4. Otwórz **http://localhost:5173**.
-
-Przy pierwszym starcie API samo tworzy tabele (migracje) i wypełnia je danymi startowymi. Baza działa w pamięci kontenera,
-więc po jego zatrzymaniu dane wracają do stanu początkowego.
-
-**Konta testowe:** każdy z 23 kontaktów startowych jest kontem z hasłem `Test123!Haslo`,
-np. `anna.kowalska@example.com` lub `piotr.nowak@example.com`.
-
-| Usługa | Adres |
-| --- | --- |
-| Aplikacja (SPA) | http://localhost:5173 |
-| REST API | http://localhost:8080/api |
-| Dokumentacja OpenAPI | http://localhost:8080/openapi/v1.json |
-| PostgreSQL | localhost:5432 |
-
-Kompilacja bez Dockera (wymaga .NET SDK 10 i Node.js 22):
-
-```powershell
-dotnet build ContactListBackend/ContactListBackend.slnx
-```
-
-```powershell
-cd ContactListFrontend; npm install; npm run build
-```
