@@ -121,6 +121,97 @@ namespace ContactListBackend.Data
                     PasswordHash = "AQAAAAIAAYagAAAAEK5P4DxWWh2XD424+dTRTdVRETV9QbLwKT+KYf00ln0Lq6KevGtkDWcRNEUqZKXdFg==",
                     CategoryId = 3, OtherCategory = "Trener",
                     PhoneNumber = "+48 500 100 110", DateOfBirth = new DateOnly(1998, 8, 8)
+                },
+                new Contact
+                {
+                    Id = 11, Name = "Aleksandra", LastName = "Jankowska", Email = "aleksandra.jankowska@example.com",
+                    PasswordHash = "AQAAAAIAAYagAAAAEO+BNij4hGBC91K7AFG9T/JVZ0yDhg4+Ua00xan3qaabF4cP7yfwNSJeUydx8Wt6Sw==",
+                    CategoryId = 1, BusinessSubCategoryId = 3,
+                    PhoneNumber = "+48 500 100 111", DateOfBirth = new DateOnly(1991, 4, 18)
+                },
+                new Contact
+                {
+                    Id = 12, Name = "Marcin", LastName = "Mazur", Email = "marcin.mazur@example.com",
+                    PasswordHash = "AQAAAAIAAYagAAAAEIsrqKoYw3KN3P8ocVGsAwNFPooH/AouHA2ekV4BpNY1stqe5jFejfAlep2V2h8pyw==",
+                    CategoryId = 2,
+                    PhoneNumber = "+48 500 100 112", DateOfBirth = new DateOnly(1987, 10, 3)
+                },
+                new Contact
+                {
+                    Id = 13, Name = "Natalia", LastName = "Krawczyk", Email = "natalia.krawczyk@example.com",
+                    PasswordHash = "AQAAAAIAAYagAAAAEDr9FI4Uoewr89TkX5yXMSSlifgonAHG5dxHORU3wTG6cSKpf14Ic9rQEIJ1C7Gnwg==",
+                    CategoryId = 1, BusinessSubCategoryId = 2,
+                    PhoneNumber = "+48 500 100 113", DateOfBirth = new DateOnly(1994, 1, 27)
+                },
+                new Contact
+                {
+                    Id = 14, Name = "Grzegorz", LastName = "Piotrowski", Email = "grzegorz.piotrowski@example.com",
+                    PasswordHash = "AQAAAAIAAYagAAAAELDDGILvBM0lBed+QK/LeM3yTY+KAg4hE5tVOmL/htcv6WLkoemyyUITNHf5oM+p3g==",
+                    CategoryId = 3, OtherCategory = "Hydraulik",
+                    PhoneNumber = "+48 500 100 114", DateOfBirth = new DateOnly(1979, 7, 12)
+                },
+                new Contact
+                {
+                    Id = 15, Name = "Karolina", LastName = "Grabowska", Email = "karolina.grabowska@example.com",
+                    PasswordHash = "AQAAAAIAAYagAAAAEKT0AE6hUzIBkwaFoUSC6rvv/z8gnFToHKDd15nlr5qkyOETdVpmahSGgGfp9kCNKQ==",
+                    CategoryId = 2,
+                    PhoneNumber = "+48 500 100 115", DateOfBirth = new DateOnly(1999, 3, 9)
+                },
+                new Contact
+                {
+                    Id = 16, Name = "Rafał", LastName = "Pawłowski", Email = "rafal.pawlowski@example.com",
+                    PasswordHash = "AQAAAAIAAYagAAAAEFoazRp8VUu1C7JctSnOQruxTosa4ue3h6ykmZS1PZnz80+7tbc6H76XB3CK9Zl+Ow==",
+                    CategoryId = 1, BusinessSubCategoryId = 1,
+                    PhoneNumber = "+48 500 100 116", DateOfBirth = new DateOnly(1983, 11, 30)
+                },
+                new Contact
+                {
+                    Id = 17, Name = "Ewa", LastName = "Michalska", Email = "ewa.michalska@example.com",
+                    PasswordHash = "AQAAAAIAAYagAAAAEGsMZRT13CiEVhL+ReqPwAeL9JchdTO20weXx/FKUTbye27a16S08I79s3yGAOKWfQ==",
+                    CategoryId = 3, OtherCategory = "Fryzjerka",
+                    PhoneNumber = "+48 500 100 117", DateOfBirth = new DateOnly(1992, 6, 5)
+                },
+                new Contact
+                {
+                    Id = 18, Name = "Łukasz", LastName = "Król", Email = "lukasz.krol@example.com",
+                    PasswordHash = "AQAAAAIAAYagAAAAEHJzvwOlJZMGf++3aUXMO7tSZd+OLauP/7c3+94wkvR0Sech5l7hfCtZgAj1o0ed+A==",
+                    CategoryId = 1, BusinessSubCategoryId = 2,
+                    PhoneNumber = "+48 500 100 118", DateOfBirth = new DateOnly(1989, 9, 14)
+                },
+                new Contact
+                {
+                    Id = 19, Name = "Monika", LastName = "Wieczorek", Email = "monika.wieczorek@example.com",
+                    PasswordHash = "AQAAAAIAAYagAAAAEK1eyUFxwRrIeHwxqZqy56apMus0k0q2rz7LGJGIhh1zKALz219Bie9pVhh896SJiQ==",
+                    CategoryId = 2,
+                    PhoneNumber = "+48 500 100 119", DateOfBirth = new DateOnly(1996, 2, 22)
+                },
+                new Contact
+                {
+                    Id = 20, Name = "Adam", LastName = "Jabłoński", Email = "adam.jablonski@example.com",
+                    PasswordHash = "AQAAAAIAAYagAAAAEAayXeaZCC9D+DWurZrs8NEjyDnzel7cmGCW33JRF+dJb7q5lGH+h8fAlUAgSm6RbQ==",
+                    CategoryId = 1, BusinessSubCategoryId = 3,
+                    PhoneNumber = "+48 500 100 120", DateOfBirth = new DateOnly(1981, 5, 8)
+                },
+                new Contact
+                {
+                    Id = 21, Name = "Dominika", LastName = "Wróbel", Email = "dominika.wrobel@example.com",
+                    PasswordHash = "AQAAAAIAAYagAAAAEAt5njxU81zclNps/MvHkmpyuZqUvZQuqfVjrp43Zsq2pXthRWnirZPUmxTvTEl/ug==",
+                    CategoryId = 3, OtherCategory = "Księgowa",
+                    PhoneNumber = "+48 500 100 121", DateOfBirth = new DateOnly(1990, 12, 19)
+                },
+                new Contact
+                {
+                    Id = 22, Name = "Sebastian", LastName = "Nowakowski", Email = "sebastian.nowakowski@example.com",
+                    PasswordHash = "AQAAAAIAAYagAAAAEMSuXvjYXEx36RfJZnLHV5gJE6RZNgdiOA4CYsdi+hjyuTEItID0I6CsIEGBAGSEbw==",
+                    CategoryId = 2,
+                    PhoneNumber = "+48 500 100 122", DateOfBirth = new DateOnly(1985, 8, 2)
+                },
+                new Contact
+                {
+                    Id = 23, Name = "Patrycja", LastName = "Majewska", Email = "patrycja.majewska@example.com",
+                    PasswordHash = "AQAAAAIAAYagAAAAEDZNUrQcXTiyfKKn4cLqUjb9JXbsZ7apJIPMBuiefedvnOCxm7xpvK3wKsuMmv9WtA==",
+                    CategoryId = 1, BusinessSubCategoryId = 1,
+                    PhoneNumber = "+48 500 100 123", DateOfBirth = new DateOnly(1997, 10, 11)
                 });
         }
     }

@@ -44,11 +44,18 @@ services:
       Jwt__Key: ${JWT_KEY:?Ustaw JWT_KEY w pliku .env}
     ports:
       - "8080:8080"
+    healthcheck:
+      test: ["CMD", "bash", "-c", "</dev/tcp/127.0.0.1/8080"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
 
   frontend:
     build: ./ContactListFrontend
     restart: unless-stopped
     depends_on:
-      - api
+      api:
+        condition: service_healthy
     ports:
       - "5173:80"

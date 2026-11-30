@@ -133,7 +133,7 @@ export function ContactFormModal({ contactId, onClose, onSaved }: ContactFormMod
           <TextField
             label="Imię"
             required
-            maxLength={20}
+            maxLength={50}
             autoComplete="off"
             value={values.name}
             error={errors.name}
@@ -142,7 +142,7 @@ export function ContactFormModal({ contactId, onClose, onSaved }: ContactFormMod
           <TextField
             label="Nazwisko"
             required
-            maxLength={25}
+            maxLength={50}
             autoComplete="off"
             value={values.lastName}
             error={errors.lastName}

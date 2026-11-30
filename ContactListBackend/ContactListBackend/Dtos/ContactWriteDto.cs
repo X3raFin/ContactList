@@ -12,11 +12,11 @@ namespace ContactListBackend.Dtos
             "Hasło musi mieć 8-128 znaków, małą i wielką literę, cyfrę oraz znak specjalny.";
 
         [Required]
-        [MaxLength(20)]
+        [MaxLength(50)]
         public string Name { get; init; } = string.Empty;
 
         [Required]
-        [MaxLength(25)]
+        [MaxLength(50)]
         public string LastName { get; init; } = string.Empty;
 
         [Required]

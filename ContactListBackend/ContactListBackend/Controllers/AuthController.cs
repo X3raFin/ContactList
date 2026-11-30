@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using ContactListBackend.Dtos;
 using ContactListBackend.Services;
 
@@ -11,6 +12,7 @@ namespace ContactListBackend.Controllers
     {
         // Serwis dopisuje do odpowiedzi nagłówek Set-Cookie z tokenem (HttpOnly), a odpowiedź wysyła framework.
         // W body zwracamy tylko dane użytkownika - token nie trafia do JavaScriptu.
+        [EnableRateLimiting("login")]
         [HttpPost("login")]
         public async Task<ActionResult<AuthUserDto>> Login(LoginRequestDto dto)
         {
