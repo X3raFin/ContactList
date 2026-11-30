@@ -32,8 +32,13 @@ i wypełnia je danymi startowymi. Baza danych przechowuje dane wyłącznie w pam
 Po zatrzymaniu aplikacji (na przykład klawiszami Ctrl+C albo komendą `docker compose down`) wszystkie zmiany w danych
 zostają utracone, a przy kolejnym uruchomieniu baza jest tworzona od nowa z danymi startowymi.
 
-**Konta testowe:** każdy z 23 kontaktów startowych jest jednocześnie kontem użytkownika z hasłem `Test123!Haslo`,
-na przykład `anna.kowalska@example.com` lub `piotr.nowak@example.com`.
+> [!IMPORTANT]
+> **KONTA TESTOWE**
+>
+> **Każdy z 23 kontaktów startowych jest jednocześnie kontem użytkownika.**
+>
+> - **Hasło do każdego konta: `Test123!Haslo`**
+> - **Przykładowe loginy: `anna.kowalska@example.com`, `piotr.nowak@example.com`**
 
 | Część aplikacji | Adres |
 | --- | --- |
